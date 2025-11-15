@@ -740,7 +740,7 @@ figure img{
   display: flex;
   
  padding: 0 2rem;
- gap: 8rem;
+ gap: 3rem;
 }
 
 .cards-container .card {

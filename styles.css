@@ -738,9 +738,8 @@ figure img{
 
 .cards-container{
   display: flex;
-  
- padding: 0 2rem;
- gap: 3rem;
+  padding: 0 2rem;
+ gap: 5rem;
 }
 
 .cards-container .card {
@@ -754,8 +753,7 @@ figure img{
   border-radius: 8px;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  height: 350px;
-  width: 350px;
+  width: 90%;
   overflow: hidden; /* impede o conteúdo de sair da área */
   color: #fff;
   display: flex;
@@ -1476,29 +1474,28 @@ max-width: 100%;
   }
 
  /*------pagina inicial PROJETOS iphone se-----------*/
-  
-.box-projetos{
+/* ===== PROJETOS – MOBILE + TABLET (padrão) ===== */
+.box-projetos {
   background-color: black;
-  max-width: 100%;
- 
-  height: 1500px;
- 
+  width: 100%;
+  padding: 3rem 0;
+  height: auto;
 }
 
-.cards-container{
+.cards-container {
   display: flex;
-  flex-direction: column;
-  margin-top: 3rem;
-  margin-bottom: 3rem;
-  gap: 7rem;
-  
-
+  flex-direction: column;     /* padrão = empilhado */
+  align-items: center;
+  gap: 3rem;
+  padding: 4rem 1rem;
 }
 
-.cards-container .card{
-
-  height: 320px;
-  width: 320px;
+/* Cards crescem de forma fluida */
+.cards-container .card {
+  width:70vw;                     /* ocupa 90% da tela no mobile */
+  max-width: 420px;                /* limite para não virar um “banner” */
+  aspect-ratio: 1 / 1;             /* mantém proporção quadrada e cresce fluido */
+  border-radius: 10px;
 }
 
 

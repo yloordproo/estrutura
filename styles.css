@@ -6,6 +6,11 @@ main{
   position: relative;
 }
 
+html, body{
+  max-width: 100%;
+  overflow-x: hidden; /*relatar* -CINTO DE SEGURANÇA*/
+}
+
 /* Remove margens e paddings padrões e define cálculo consistente de espaçamentos */
 * {
   margin: 0;
@@ -22,6 +27,7 @@ body {
 }
 
 /*------------------lupa---------------*/
+/*======================================*/
 /* tema base (claro) */
 :root{
   --bg: rgba(255,255,255,0.75);       /* painel translúcido */
@@ -612,411 +618,156 @@ img{
 
 /*-------------PAGINA INICIAL-----------------*/
 
+
 .box-inicio{
- background: linear-gradient(to bottom, transparent 80%, #000000 100%),
-              url(imagens/principal.webp) center 35% / cover no-repeat;
-  height: 60vh;
-  opacity: 0;
-  transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
- 
-.box-inicio.visivel{
-  opacity: 1;
-  transform: translateY(0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+height: 100vh;
+ background-image: url(imagens/second\ time.webp);
+ background-repeat: no-repeat;
+ background-position: center;
+ background-size: cover;
+  color: white;
+
+  width: 100%;
+  margin-top: 3rem;
+
+  padding: 1rem 4rem; /* topo 3rem por causa do header, laterais 4rem */
+
 }
 
-.content-inicio{
-  padding: 0 2rem;
-  display: flex;
-  align-items: center; /* centraliza verticalmente */
-  gap: 4rem;
-  color: white;
+.logo-inicio figure img{
+  max-width: 280px; /* não deixa gigante em desktop */
+  width: 100%; /* largura maxima*/
+  height: auto; /*altura automatica*/
 }
 
 .text-inicio{
-  font-size: 1rem;
-  flex: 1;
-  justify-content: center;
-  text-align: center;
-  opacity: 0;
-  transform: translateX(60px);
-  transition: opacity 0.7s, transform 0.7s ease;
+  max-width: 800px;
+  background-color: #000000a6;
+  padding: 1.2rem;
+  border-radius: 35px;
+
+}
+
+.text-inicio h1{
+  color: red;
+}
+
+.text-inicio h3{
+  color: rgb(255, 127, 127);
 }
 
 .text-inicio p{
-  font-size: 1.2rem;
-}
-
-.text-inicio.visivel{
-opacity: 1;
-transform: translateX(0) ;
-}
-
-.text-inicio span{
-  color: #f55050;
-}
-
-.content-inicio img{
-  width: auto;
-  object-fit: contain;
-}
-
-figure {
-  position: relative;
-  display: inline-block;
-  z-index: 10; /* LED fica acima do fundo */
-  transition: transform .3s ease-in-out; /* anima o conjunto */
-   opacity: 0;
-  transform: translateX(60px);
-  transition: opacity 0.5s, transform 0.5s ease;
-}
-
-figure.visivel{
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* LED ao redor da imagem */
-figure::before {
-  content: "";
-  position: absolute;
-  top: -18px;
-  left: -18px;
-  right: -18px;
-  bottom: -18px;
-  border-radius: 50%;
-  background: radial-gradient(circle,
-    rgba(255,0,0,0.90) 30%,
-    rgba(255,0,0,0.25) 50%,
-    rgba(255,0,0,0) 70%
-  );
-  filter: blur(22px);
-  animation: ledPulse 1.3s infinite alternate;
-  z-index: -1;
-}
-
-figure:hover {
-  transform: scale(1.1); /* cresce tudo */
-}
-
-/* pulso suave */
-@keyframes ledPulse {
-  0% {
-    filter: blur(18px) brightness(1);
-  }
-  100% {
-    filter: blur(32px) brightness(1.6);
-  }
-}
-
-figure img{
-  margin-top: 1rem;
-  height: 180px;
-  cursor: pointer;
- 
+  color: rgb(255, 255, 255);
 }
 
 
+/*-------------PROJETOS-----------------*/
 
-.fundo-preto{
-  background-color: black;
-  height: 40vh;
-  width: 100%;
-}
-
-/*pagina inicial - projetos */
 .box-projetos{
-  background-color: rgb(0, 0, 0);
-  height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas: "left center right";
+  gap: 1rem;
+padding-top: 6rem;
+padding-bottom: 6rem;
+padding-left: 2rem;
+padding-right: 2rem;
+ background-color: black;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  height: auto;
+
+padding-bottom: 5rem;
   color: white;
 }
 
-.cards-container{
-  display: flex;
-  padding: 0 2rem;
- gap: 5rem;
+.box-projetos .caixa1{ 
+  grid-area: left; 
+  height: 300px;
+background-image: url(imagens/ranking.webp);
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center;
+  border-radius: 10px;
 }
 
-.cards-container .card {
-  position: relative; /* garante contexto para o overlay */
+.box-projetos .caixa2{ 
+  grid-area: center; 
+  height: 300px;
+  background-image: url(imagens/secao2.webp);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  border: none;
-  box-shadow: 0px 0px 10px 5px rgba(255, 255, 255, 0.288);
-  padding: 2rem; /* padding menor, para o conteúdo ficar dentro */
-  border-radius: 8px;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  width: 90%;
-  overflow: hidden; /* impede o conteúdo de sair da área */
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end; /* texto fica na parte de baixo */
-}
-
-.card1{
-  position: relative;
-   background-size: cover;
-  background-position: center;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.1)),
-                    url('imagens/criancas.webp');
-
-  
-  overflow: visible;
-  opacity: 0.5;
-  color: white;
-  
-}
-
-.card1 p{
- margin-bottom: 3rem;
+  border-radius: 10px;
 
 }
 
-.card1 h3 {
-  margin-top: -50px; /* sobe o título */
-  margin-bottom: 20px;
+.box-projetos .caixa3{ 
+  grid-area: right; 
+  height: 300px;
+background-image: url(imagens/projeto1.webp);
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center;
+  border-radius: 10px;
 }
-
-.card1 a{
-  background-color: white;
-  color: black;
-  border-radius: 5px;
-  padding: 3px;
-}
-
-.logo-card1 {
-  position: absolute;
-  bottom: -155px; /* faz sair pra fora — ajuste conforme o tamanho da logo */
-  left: 50%;
-  transform: translateX(-50%);
-  width: 180px; /* ajuste o tamanho da logo */
-  height: 180px;
-  background-image: url('imagens/logo-projeto1.webp');
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  z-index: 10;
-}
-
-.card2{
-   background-size: cover;
-  background-position: center;
-  background-image: url(imagens/projeto2.webp);
-}
-
-
-.card2{
-  position: relative;
-   background-size: cover;
-  background-position: center;
-  background-image: url(imagens/criancas.webp);
-  
-  overflow: visible;
-  opacity: 0.5;
-}
-
-.card3{
-   background-size: cover;
-  background-position: center;
-  background-image: url(imagens/projeto3.webp);
-}
-
-.cards-container .card:hover{
-  transform: scale(1.05) rotate(3deg);
-  box-shadow: 0px 0px 17px 14px rgba(255, 255, 255, 0.288) ;
-}
-
-/*------localizacao-------*/
+/* ------------localizacao -----------*/
 .box-localizacao{
-  background-color: white;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  max-width: 100%;
-height: 600px;
-  padding-bottom: 3rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* ===== Melhorias internas sem mexer no layout ===== */
-.text-localizacao {
-  text-align: center;
-  line-height: 1.5;
-}
-
-.text-localizacao h2 {
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
-}
-
-.text-localizacao p {
-  margin-bottom: 0.8rem;
-}
-
-.text-localizacao strong {
-  display: inline-block;
-  margin-bottom: 0.2rem;
-}
-
-.text-localizacao a {
-  color: #000;
-  text-decoration: none;
-  transition: 0.25s;
-  border-bottom: 1px solid transparent;
-}
-
-.text-localizacao a:hover {
-  color: #f55050;
-  border-bottom-color: #f55050;
-}
-
-
-
-.container-localizacao{
   display: flex;
-  align-items: center;
-  text-align: center;
-  justify-content: center;
-gap: 8rem;
-padding: 3rem 2rem;
-max-width: 100%;
+  gap: 2rem;
+  flex-direction: row;
+width: 100%;
+padding-top: 6rem;
+padding-bottom: 6rem;
+padding-left: 2rem;
+padding-right: 2rem;
+height: auto;
+background-color: #474747;
+text-align: center;
+align-items: center;
+
+
 }
 
-.maps-localizacao iframe {
-  height: 400px;
-  border-radius: 20px;
-  transition: 0.3s ease;
-  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
-}
-
-.maps-localizacao iframe:hover {
-  transform: scale(1.03);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
-}
-
-.btn-localizacao {
+.about-information {
   display: inline-block;
-  padding: 0.75rem 1.25rem;
-  border-radius: 10rem;
-  color: #fff;
-  text-transform: uppercase;
-  font-size: 1rem;
-  letter-spacing: 0.15rem;
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.btn-localizacao::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
+  background-color: white;
   width: 100%;
-  height: 100%;
-  background-color: rgb(255, 53, 53); /* cor principal */
-  border-radius: 10rem;
-  z-index: -2;
+  height: 300px;
+
 }
 
-.btn-localizacao::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0%;
-  height: 100%;
-  background-color: #8a0404; /* cor mais escura */
-  transition: all 0.3s;
-  border-radius: 10rem;
-  z-index: -1;
+.about-information .btn-contato{
+background-color: rgb(93, 193, 255);
 }
 
-.btn-localizacao:hover {
-  color: #fff;
-}
 
-.btn-localizacao:hover::before {
+.maps {
+  background-color: red; /* só para ver melhor */
   width: 100%;
+  height: 300px;
 }
 
-/* Estilo de alinhamento do contêiner */
-.btn-contato {
-  padding-top: 50px;
-  margin: 0 auto;
-  width: 100%;
-  text-align: center;
-}
-
-
-
-
-.text-localizacao h2{}
-/* PÁGINA INICIAL / HERO */
-#inicio {
-  /* ... */
-}
-
-/* SOBRE NÓS */
-#sobre-nos {
-  /* ... */
-}
-
-/* PROJETOS */
-#projetos {
-  /* ... */
-}
-
-/* REGULAMENTAÇÕES */
-#regulamentacoes {
-  /* ... */
-}
-
-/* CONTATO */
-#contato {
-  /* ... */
-}
 
 /* RODAPÉ */
-.fake-footer {
-  background-color: #000;  /* fundo preto */
-  color: #fff;             /* texto branco, se quiser colocar texto */
+.footer{
+  height: 3rem;
+  width: 100%;
+  background-color: black;
 
-  width: 100%;             /* ocupa toda a largura */
-  line-height: 3rem;       /* centraliza verticalmente o texto */
-  text-align: center;      /* centraliza horizontalmente */
-  padding: 1rem;
-  position: static;        /* no fluxo normal da página */
 }
-
-.fake-footer p{
-  line-height: 1;
-}
-
-  /* ... */
 
 
 /*========================
   CONTAINER PADRÃO
 =========================*/
 
-/* Use para limitar conteúdo e centralizar */
-.container-default {
-  width: 100%;
-  max-width: 1200px; /* você pode ajustar depois */
-  margin: 0 auto;
-  padding: 0 2rem;
-}
+
 
 /*========================================
   MEDIA QUERIES ORGANIZADAS
@@ -1027,7 +778,7 @@ max-width: 100%;
    TELAS PEQUENAS — iPhone SE (≤ 375px)
    Ajustes típicos: tudo em coluna, reduzir espaços e fontes
 =================================== */
-@media (max-width: 24rem) {
+@media (max-width: 600px) {
 
   /*--------------acessibilidade---------*/
   
@@ -1178,549 +929,75 @@ max-width: 100%;
     }
   }
 
-  /* ===== PÁGINA INICIAL — (movido p/ dentro do SE) ===== */
-  .box-inicio{
-    background: linear-gradient(to bottom, transparent 80%, #000000 100%),
-                url(imagens/principal.webp) center 35% / cover no-repeat;
-    height: 40vh;
-  }
-
-  .content-inicio{
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    color: white;
-    flex-direction: column; /* SE em coluna */
-  }
-
-  .text-inicio{
-    font-size: 0.7rem;
-    flex: 1;
-    justify-content: center;
-    line-height: 1.5;
-  }
-
-  .text-inicio span{
-    color: #f55050;
-  }
-
-  .content-inicio img{
-    width: auto;
-    object-fit: contain;
-  }
-
-  figure img{
-    margin-top: 0.5rem;
-    height: 120px;
-    cursor: pointer;
-  }
-
-  .fundo-preto{
-    background-color: black;
-    height: auto;
-    width: 100%;
-  }
-
-
-  /*------pagina inicial PROJETOS iphone se-----------*/
-  
-.box-projetos{
-  background-color: black;
-  max-width: 100%;
-  
-  height: 1600px;
-}
-
-.cards-container{
+/* ===== PÁGINA INICIAL — (movido p/ dentro do SE) ===== */
+ /* ===== PÁGINA INICIAL — mobile ===== */
+.box-inicio{
   display: flex;
-  flex-direction: column;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-  padding: 0 1.5rem;
-  gap: 7rem;
-
-}
-
-.cards-container .card{
-
-  height: 290px;
-  width: 290px;
-}
-
-
-
-/*------localizacao-------*/
-.box-localizacao{
-  
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  max-width: 100%;
-    
-  
-
-  position: relative;
-  z-index: 1; /* garante que o footer não fique escondido */
-  
-   height: auto !important;        /* deixa o tamanho conforme o conteúdo */
-    min-height: 0 !important;       /* anula o 137vh no celular */
-    padding-bottom: 3.5rem !important; /* dá espaço pro footer */
-}
-
-.container-localizacao{
-  display: flex;
-  flex-direction: column;
-gap: 3rem;
-padding: 3rem 2rem;
-max-width: 100%;
-}
-
-.maps-localizacao iframe{
- max-height: 250px;
-  max-width: 250px;
-  border-radius: 10px;
-  
-}
-
-/*----------rodape-------*/
-.fake-footer {
- width: 100%;
-}
-
-}
-
-/* =========================================
-   CELULARES MÉDIOS/GRANDES — iPhone 14 Pro Max
-   (≥ 430px e < 768px)
-   Layout respira melhor, same pattern do SE
-============================================ */
-@media (min-width: 25rem) and (max-width: 47.9375rem) {
-
-
-  
-  /* HEADER */
-  .header{
-    max-width: 100%;
-    display: flex;
-    align-items: center;
-    position: fixed;
-    inset: 0 auto auto 0;
-    height: 3.25rem; /* leve aumento */
-    background: #000;
-    color: #fff;
-    z-index: 1000;
-  }
-
-  .header .email{
-  display: none;
-  
-}
-
-  /* ícones à direita */
-  .redes-sociais {
-    margin-left: auto;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    width: auto;
-    gap: 4rem; /* um pouco menor que no mini layout */
-    font-size: 1.8rem;
-    padding-right: 3rem;
-  }
-
-  /* botão hambúrguer */
-  .btn-menu{
-    font-size: 1.8rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    background: transparent;
-    padding: 2rem;
-    height: 100%;
-    outline: none;
-    border: 0;
-    transition: transform .35s cubic-bezier(.25,.46,.45,.94);
-  }
-
-  .btn-menu[aria-expanded="true"] {
-    transform: rotate(180deg);
-  }
-
-  /* MENU DROPDOWN */
-  .guias{
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #000;
-    border-top: 1px solid rgba(255,255,255,.12);
-
-    opacity: 0;
-    transform: translateY(-10px);
-    visibility: hidden;
-    pointer-events: none;
-
-    max-height: 0;
-    overflow: hidden;
-
-    will-change: opacity, transform, max-height, visibility;
-    transition:
-      opacity .35s ease,
-      transform .35s cubic-bezier(.25,.46,.45,.94),
-      visibility 0s linear .35s,
-      max-height .45s cubic-bezier(.25,.46,.45,.94);
-  }
-
-  .guias.is-open{
-    opacity: 1;
-    transform: translateY(0);
-    visibility: visible;
-    pointer-events: auto;
-    max-height: 70vh;
-    transition:
-      opacity .4s ease,
-      transform .4s cubic-bezier(.25,.46,.45,.94),
-      visibility 0s,
-      max-height .5s cubic-bezier(.25,.46,.45,.94);
-  }
-
-  /* menu em coluna */
-  .guias ul{
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem 1.25rem 1.25rem;
-  }
-
-  .guias a{
-    color: #fff;
-    padding: .65rem 0;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity .35s ease, transform .35s ease;
-  }
-  .guias.is-open a{
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* delays suaves e progressivos */
-  .guias.is-open li:nth-child(1) a{ transition-delay: .05s; }
-  .guias.is-open li:nth-child(2) a{ transition-delay: .10s; }
-  .guias.is-open li:nth-child(3) a{ transition-delay: .15s; }
-  .guias.is-open li:nth-child(4) a{ transition-delay: .20s; }
-  .guias.is-open li:nth-child(5) a{ transition-delay: .25s; }
-
-  /* foco acessível */
-  .guias a:focus-visible,
-  .btn-menu:focus-visible{
-    outline: 2px solid #4f8cff;
-    outline-offset: 2px;
-  }
-
-  /* acessibilidade: reduz movimento */
-  @media (prefers-reduced-motion: reduce) {
-    .btn-menu,
-    .guias,
-    .guias a{
-      transition: none !important;
-    }
-  }
-
-
-  /*--------------PAGINA INICIAL - IPHONE 14---------*/
-   .box-inicio{
-    background: linear-gradient(to bottom, transparent 80%, #000000 100%),
-                url(imagens/principal.webp) center 35% / cover no-repeat;
-    height: 40vh;
-  }
-
-  .content-inicio{
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    color: white;
-    flex-direction: column; /* SE em coluna */
-  }
-
-  .text-inicio{
-    font-size: 1rem;
-    flex: 1;
-    justify-content: center;
-  }
-
-  .text-inicio span{
-    color: #f55050;
-  }
-
-  .content-inicio img{
-    width: auto;
-    object-fit: contain;
-  }
-
-  figure img{
-    margin-top: 1rem;
-    height: 160px;
-    cursor: pointer;
-  }
-
-  .fundo-preto{
-    background-color: black;
-    height: 80vh;
-    width: 100%;
-  }
-
- /*------pagina inicial PROJETOS iphone se-----------*/
-/* ===== PROJETOS – MOBILE + TABLET (padrão) ===== */
-.box-projetos {
-  background-color: black;
-  width: 100%;
-  padding: 3rem 0;
-  height: auto;
-}
-
-.cards-container {
-  display: flex;
-  flex-direction: column;     /* padrão = empilhado */
-  align-items: center;
-  gap: 3rem;
-  padding: 4rem 1rem;
-}
-
-/* Cards crescem de forma fluida */
-.cards-container .card {
-  width:70vw;                     /* ocupa 90% da tela no mobile */
-  max-width: 420px;                /* limite para não virar um “banner” */
-  aspect-ratio: 1 / 1;             /* mantém proporção quadrada e cresce fluido */
-  border-radius: 10px;
-}
-
-
-
-/*------localizacao-------*/
-.box-localizacao{
-  
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  max-width: 100%;
-  height: 110vh;
-}
-
-.container-localizacao{
-  display: flex;
-  flex-direction: column;
-gap: 4rem;
-padding: 3rem 2rem;
-max-width: 100%;
-
-}
-
-.maps-localizacao iframe{
-  max-height: 290px;
-max-width: 290px;
-  border-radius: 10px;
-text-align: center;
-margin: 0 auto;
-  
-  
-}
-
-/*---------------------------fodape------*/
-.fake-footer {
- width: 100%;
-}
-
-}
-
-/* ============================
-   TABLETS E DESKTOPS (≥ 768px)
-   Ideal para estruturar colunas
-=============================== */
-@media (min-width: 48rem) and (max-width: 64rem) {
-
-  /* HEADER */
-  .header{
-    max-width: 100%;
-    display: flex;
-    align-items: center;
-    position: fixed; /* importante p/ o dropdown posicionar relativo ao header */
-    inset: 0 auto auto 0;
-    height: 3.5rem;
-    background: #000;
-    color: #fff;
-    z-index: 1000;
-  }
-
-  /* ícones à direita */
-  .redes-sociais {
-    margin-left: auto;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    width: auto;
-    gap: 6rem;
-    font-size: 2rem;
-    padding-right: 3.5rem;
-  }
-
-  /* botão hambúrguer */
-  .btn-menu{
-    font-size: 2rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    background: transparent;
-    padding: 2rem;
-    height: 100%;
-    outline: none;
-    border: 0;
-    transition: transform .35s cubic-bezier(.25,.46,.45,.94);
-  }
-
-  /* anima o ícone FA quando o menu está aberto */
-  .btn-menu[aria-expanded="true"] {
-    transform: rotate(180deg);
-  }
-
-  /* ================================
-     MENU DROPDOWN (fecha → abre)
-     Fecha por padrão; abre com .is-open
-  ================================ */
-
-  /* fechado (estado inicial) */
-  .guias{
-    position: absolute;
-    top: 100%;           /* logo abaixo do header */
-    left: 0;
-    right: 0;
-    background: #000;
-    border-top: 1px solid rgba(255,255,255,.12);
-
-    /* efeitos */
-    opacity: 0;
-    transform: translateY(-12px);
-    visibility: hidden;
-    pointer-events: none;
-
-    /* “truque” p/ transição de altura suave */
-    max-height: 0;
-    overflow: hidden;
-
-    /* transições combinadas e suaves */
-    will-change: opacity, transform, max-height, visibility;
-    transition:
-      opacity .35s ease,
-      transform .35s cubic-bezier(.25,.46,.45,.94),
-      visibility 0s linear .35s,
-      max-height .45s cubic-bezier(.25,.46,.45,.94);
-  }
-
-  /* aberto */
-  .guias.is-open{
-    opacity: 1;
-    transform: translateY(0);
-    visibility: visible;
-    pointer-events: auto;
-
-    /* libera a altura do conteúdo */
-    max-height: 70vh;
-
-    transition:
-      opacity .4s ease,
-      transform .4s cubic-bezier(.25,.46,.45,.94),
-      visibility 0s,
-      max-height .5s cubic-bezier(.25,.46,.45,.94);
-  }
-
-  /* lista do menu em coluna com respiro */
-  .guias ul{
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem 1.25rem 1.25rem;
-  }
-
-  .guias a{
-    color: #fff;
-    padding: .65rem 0;
-
-    /* entrada suave dos links (stagger) */
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity .35s ease, transform .35s ease;
-  }
-  .guias.is-open a{
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* pequenos delays progressivos */
-  .guias.is-open li:nth-child(1) a{ transition-delay: .05s; }
-  .guias.is-open li:nth-child(2) a{ transition-delay: .10s; }
-  .guias.is-open li:nth-child(3) a{ transition-delay: .15s; }
-  .guias.is-open li:nth-child(4) a{ transition-delay: .20s; }
-  .guias.is-open li:nth-child(5) a{ transition-delay: .25s; }
-
-  /* foco acessível para teclado */
-  .guias a:focus-visible,
-  .btn-menu:focus-visible{
-    outline: 2px solid #4f8cff;
-    outline-offset: 2px;
-  }
-
-  /* acessibilidade: reduz movimento se o usuário preferir */
-  @media (prefers-reduced-motion: reduce) {
-    .btn-menu,
-    .guias,
-    .guias a{
-      transition: none !important;
-    }
-  }
-
-  /*------localizacao-------*/
-.box-localizacao{
-  background-color: white;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  max-width: 100%;
-  height: 100vh;
-  padding-bottom: 3rem; /* cria espaço para o footer */
-  position: relative;
-  z-index: 1; /* garante que o footer não fique escondido */
-}
-
-.container-localizacao{
-  display: flex;
-  align-items: center;
+  flex-direction: column;   /* empilha logo e texto */
   text-align: center;
-gap: 3rem;
-padding: 3rem 2rem;
-max-width: 100%;
-flex-direction: column;
-}
-
-.maps-localizacao iframe{
-  height: 400px;
-  max-width: 100%;
-  border-radius: 20px;
+  padding: 2rem 1rem; /* menos padding lateral no mobile */
+         /* deixa crescer conforme o conteúdo */
+  gap: 1rem;
+  background-size: cover;
+  height: auto;
+              /* garante que nada prenda em 100vh */
+    background-position: 70% 50%;
   
 }
 
-.header .email{
-  display: none;
+.logo-inicio figure img{
+  max-width: 100%;   /* 70% da largura da tela */
+  height: auto;
+  width: 180px;
+  margin: 0 auto;    /* centraliza */
 }
 
-  /*---------------------------rodape------*/
-.fake-footer {
- width: 100%;
+.text-inicio{
+  padding: 1rem;
+  margin: 0.6rem;
+  border-radius: 40px;
 }
 
+
+/*---------- box projetos--------*/
+.box-projetos{
+  
+  grid-template-columns: 1fr;
+  grid-template-areas:
+   "left"
+"center"
+ "right";
+  gap: 2rem;
+  height: auto;
+  padding: 10rem 2rem;
+  align-content: center;
+}
+
+
+/*---------- box localizacao--------*/
+.box-localizacao{
+  display: grid;
+  grid-template-columns: 1fr ;
+  grid-template-areas: "left"
+  "right";
+padding: 3rem 1.5rem;
+  gap: 3rem;
+
+
+
+}
+
+.about-information{
+  grid-area: left;
+  background-color: black;
+  height: 350px;
+}
+
+.maps{
+  grid-area: right;
+  background-color: black;
+  height: 350px;
+}
 
 }
 
